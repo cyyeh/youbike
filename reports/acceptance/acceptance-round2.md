@@ -23,3 +23,12 @@
 
 ## 不阻擋的觀察
 - 在 320×568 開啟鑽取抽屜時，地圖可見高度約 150px，縮放鈕和捷徑鈕占掉不少空間。內容仍可操作，抽屜也能捲動。
+
+## GitHub 發布與 Pages 線上實測
+- Repository：https://github.com/cyyeh/youbike（公開，預設分支 `main`）。description 為「大臺北 YouBike 2.0 早晚通勤潮汐互動地圖與可換月重跑離線資料管線（React + TypeScript + Vite + Python）｜全程透過 Harness Relay 製作」，homepage 設為 Pages 網址。
+- Pages 的發布來源是 GitHub Actions（`build_type=workflow`）。工作流程 `deploy-pages.yml` 首次執行（Run 52312873631）的 build 與 deploy 都成功，typecheck、test、build 與 CSP 掃描也都在 CI 上通過。
+- 線上網站：https://cyyeh.github.io/youbike/ 。在 `/youbike/` 子路徑下，`index.html`、`./assets/*`、`data/metadata.json`、`data/tide.json`、`data/basemap/districts.geojson`、`data/drill/63000030.json` 和 `favicon.svg` 都回 HTTP 200。
+- 對線上網站跑同一套互動腳本（1280×800 與 320×700），Console 錯誤、CSP 違規和請求失敗都是 0，4 個 canvas 都有畫面。清江國小早尖峰 +28.8、晚尖峰 −24.5，萬華區鑽取和直接點地圖都正常。GitHub Pages 本身不送 CSP 標頭，嚴格 CSP 相容性以 Relay 預覽與本機嚴格 CSP 測試為準。
+
+![320px 鑽取：站點位於抽屜上方](r2-m320-station-am.jpg)
+![GitHub Pages 線上：桌面早尖峰](r2-pages-desktop-am.jpg)
